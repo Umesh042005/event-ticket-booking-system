@@ -1,12 +1,18 @@
 import express from 'express';
+import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
 import { authRouter } from './routes/auth.routes';
+import { testRouter } from './routes/test.routes';
 
 export const app = express();
 
 app.use(express.json());
 
 app.use('/api/auth', authRouter);
+
+if (env.NODE_ENV === 'test') {
+  app.use('/api/test', testRouter);
+}
 
 app.get('/api/health', (_request, response) => {
   response.status(200).json({
