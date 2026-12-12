@@ -18,7 +18,13 @@ export const errorHandler: ErrorRequestHandler = (error, _request, response, _ne
   }
 
   if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
-    response.status(409).json({ error: 'Email is already registered' });
+    const target = error.meta?.target;
+    const targetFields = Array.isArray(target) ? target : [target];
+    const message = targetFields.includes('eventCode')
+      ? 'Event code is already registered'
+      : 'Email is already registered';
+
+    response.status(409).json({ error: message });
     return;
   }
 

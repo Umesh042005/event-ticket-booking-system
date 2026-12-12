@@ -68,6 +68,12 @@ beforeAll(async () => {
   userId = users.find((user) => user.email === testUsers.user.email)!.id;
 });
 
+afterEach(async () => {
+  await prisma.event.deleteMany({
+    where: { eventCode: { startsWith: 'CONF-2026-' } },
+  });
+});
+
 afterAll(async () => {
   await removeTestData();
   await prisma.$disconnect();
