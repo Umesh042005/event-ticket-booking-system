@@ -2,6 +2,7 @@ import express from 'express';
 import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
 import { authRouter } from './routes/auth.routes';
+import { bookingsRouter } from './routes/bookings.routes';
 import { eventsRouter } from './routes/events.routes';
 import { testRouter } from './routes/test.routes';
 
@@ -10,6 +11,7 @@ export const app = express();
 app.use(express.json());
 
 app.use('/api/auth', authRouter);
+app.use('/api', bookingsRouter);
 app.use('/api', eventsRouter);
 
 if (env.NODE_ENV === 'test') {
