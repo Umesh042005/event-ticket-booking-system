@@ -9,6 +9,7 @@ const envSchema = z.object({
   DATABASE_URL: z.string().url(),
   DIRECT_URL: z.string().url(),
   JWT_SECRET: z.string().min(1),
+  CORS_ORIGIN: z.string().url().default('http://localhost:5173'),
 });
 
 export const env = envSchema.parse(process.env);
