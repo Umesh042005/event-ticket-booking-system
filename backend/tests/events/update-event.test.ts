@@ -59,7 +59,12 @@ let targetEventId: number;
 
 async function removeTestData() {
   await prisma.event.deleteMany({
-    where: { eventCode: { startsWith: eventCodePrefix } },
+    where: {
+      OR: [
+        { eventCode: { startsWith: eventCodePrefix } },
+        { eventCode: validUpdate.eventCode },
+      ],
+    },
   });
   await prisma.user.deleteMany({
     where: { email: { in: testEmails } },
