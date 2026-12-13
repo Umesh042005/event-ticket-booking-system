@@ -58,7 +58,6 @@ let otherUserId: number;
 let futureEventId: number;
 let startedEventId: number;
 let ownerBookingId: number;
-let otherBookingId: number;
 let adminBookingId: number;
 let startedBookingId: number;
 
@@ -134,7 +133,6 @@ async function createBookings() {
   });
 
   ownerBookingId = bookings.find((booking) => booking.userId === ownerId && booking.eventId === futureEventId)!.id;
-  otherBookingId = bookings.find((booking) => booking.userId === otherUserId)!.id;
   adminBookingId = bookings.find((booking) => booking.userId === adminId)!.id;
   startedBookingId = bookings.find((booking) => booking.eventId === startedEventId)!.id;
 }
