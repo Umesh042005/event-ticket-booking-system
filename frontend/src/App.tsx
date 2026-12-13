@@ -1,15 +1,12 @@
-export function App() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-6 text-slate-100">
-      <section className="w-full max-w-2xl rounded-2xl border border-slate-800 bg-slate-900 p-10 shadow-2xl">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">
-          Event Ticket Booking System
-        </p>
-        <h1 className="text-4xl font-bold tracking-tight">Project foundation ready.</h1>
-        <p className="mt-4 text-lg leading-8 text-slate-300">
-          Authentication, events, and bookings will be added in future iterations.
-        </p>
-      </section>
-    </main>
-  );
-}
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { AppLayout } from './layouts/AppLayout';
+import { AdminRoute, ProtectedRoute } from './routes/Guards';
+import { LoginPage, RegisterPage } from './pages/AuthPages';
+import { EventsPage } from './pages/EventsPage';
+import { EventDetailsPage } from './pages/EventDetailsPage';
+import { BookingsPage } from './pages/BookingsPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { AdminDashboard, AdminEventForm } from './pages/AdminPages';
+import { NotFoundPage } from './pages/NotFoundPage';
+
+export function App() { return <Routes><Route path="/login" element={<LoginPage />} /><Route path="/register" element={<RegisterPage />} /><Route element={<ProtectedRoute />}><Route element={<AppLayout />}><Route index element={<Navigate to="/events" replace />} /><Route path="events" element={<EventsPage />} /><Route path="events/:id" element={<EventDetailsPage />} /><Route path="bookings" element={<BookingsPage />} /><Route path="profile" element={<ProfilePage />} /><Route element={<AdminRoute />}><Route path="admin" element={<AdminDashboard />} /><Route path="admin/events/new" element={<AdminEventForm />} /><Route path="admin/events/:id/edit" element={<AdminEventForm edit />} /></Route></Route></Route><Route path="*" element={<NotFoundPage />} /></Routes>; }

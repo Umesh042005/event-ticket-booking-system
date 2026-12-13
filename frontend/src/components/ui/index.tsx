@@ -1,0 +1,24 @@
+import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react';
+
+export function Button({ loading, variant = 'primary', className = '', children, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { loading?: boolean; variant?: 'primary' | 'secondary' | 'danger' }) {
+  const colors = { primary: 'bg-amber-400 text-stone-950 hover:bg-amber-300', secondary: 'border border-stone-700 bg-stone-800 text-amber-100 hover:border-amber-400', danger: 'bg-red-400/15 text-red-200 hover:bg-red-400/25' };
+  return <button className={`rounded-xl px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${colors[variant]} ${className}`} disabled={loading || props.disabled} {...props}>{loading ? 'Working…' : children}</button>;
+}
+
+export function Input({ label, error, ...props }: InputHTMLAttributes<HTMLInputElement> & { label?: string; error?: string }) {
+  return <label className="block text-sm font-medium text-amber-50">{label && <span className="mb-2 block">{label}</span>}<input className="w-full rounded-xl border border-stone-700 bg-stone-900/70 px-4 py-3 text-amber-50 outline-none transition placeholder:text-stone-500 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20" {...props} />{error && <span className="mt-1 block text-xs text-red-300">{error}</span>}</label>;
+}
+
+export function Select({ label, children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement> & { label?: string }) {
+  return <label className="block text-sm font-medium text-amber-50">{label && <span className="mb-2 block">{label}</span>}<select className="w-full rounded-xl border border-stone-700 bg-stone-900/70 px-4 py-3 text-amber-50 outline-none focus:border-amber-400" {...props}>{children}</select></label>;
+}
+
+export function Card({ children, className = '' }: { children: ReactNode; className?: string }) { return <section className={`rounded-2xl border border-stone-800 bg-stone-900/75 p-5 shadow-xl shadow-black/10 ${className}`}>{children}</section>; }
+export function Badge({ children, tone = 'default' }: { children: ReactNode; tone?: 'default' | 'success' | 'danger' }) { const tones = { default: 'bg-amber-400/10 text-amber-200', success: 'bg-emerald-400/10 text-emerald-300', danger: 'bg-red-400/10 text-red-300' }; return <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${tones[tone]}`}>{children}</span>; }
+export function Spinner() { return <span className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-amber-400 border-t-transparent" aria-label="Loading" />; }
+export function Skeleton({ className = '' }: { className?: string }) { return <div className={`animate-pulse rounded-xl bg-stone-800 ${className}`} />; }
+export function EmptyState({ title, message }: { title: string; message: string }) { return <Card className="py-12 text-center"><div className="mx-auto mb-4 text-4xl">✦</div><h2 className="text-xl font-bold text-amber-50">{title}</h2><p className="mt-2 text-stone-400">{message}</p></Card>; }
+export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) { return <Card className="border-red-400/30 text-center"><p className="text-red-200">{message}</p>{onRetry && <Button variant="secondary" className="mt-4" onClick={onRetry}>Try again</Button>}</Card>; }
+export function Modal({ title, children, onClose }: { title: string; children: ReactNode; onClose: () => void }) { return <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true"><div className="w-full max-w-md rounded-2xl border border-stone-700 bg-stone-900 p-6 shadow-2xl"><div className="flex items-center justify-between"><h2 className="text-xl font-bold text-amber-50">{title}</h2><button className="text-2xl text-stone-400 hover:text-amber-200" onClick={onClose} aria-label="Close">×</button></div><div className="mt-5">{children}</div></div></div>; }
+export function ConfirmDialog({ title, message, confirmLabel = 'Confirm', onConfirm, onClose, loading = false }: { title: string; message: string; confirmLabel?: string; onConfirm: () => void; onClose: () => void; loading?: boolean }) { return <Modal title={title} onClose={onClose}><p className="text-stone-300">{message}</p><div className="mt-6 flex justify-end gap-3"><Button variant="secondary" onClick={onClose}>Keep</Button><Button loading={loading} onClick={onConfirm}>{confirmLabel}</Button></div></Modal>; }
+export function PageHeader({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) { return <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div>{eyebrow && <p className="mb-2 text-xs font-bold uppercase tracking-[0.24em] text-amber-400">{eyebrow}</p>}<h1 className="text-3xl font-black tracking-tight text-amber-50 md:text-4xl">{title}</h1></div>{children}</div>; }

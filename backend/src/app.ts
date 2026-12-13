@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
 import { authRouter } from './routes/auth.routes';
@@ -9,6 +10,13 @@ import { testRouter } from './routes/test.routes';
 export const app = express();
 
 app.use(express.json());
+app.use(
+  cors({
+    origin: ['http://localhost:5173', 'http://localhost:5174'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Authorization', 'Content-Type'],
+  }),
+);
 
 app.use('/api/auth', authRouter);
 app.use('/api', bookingsRouter);
