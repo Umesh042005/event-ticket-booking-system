@@ -63,22 +63,41 @@ async function createTestData() {
   userId = users.find((user) => user.email === testUsers.user.email)!.id;
 }
 
+async function resetTestEvent() {
+  await prisma.event.update({
+    where: { id: eventId },
+    data: {
+      eventCode: testEvent.eventCode,
+      name: testEvent.name,
+      venue: testEvent.venue,
+      category: testEvent.category,
+      dateTime: testEvent.dateTime,
+      ticketPrice: testEvent.ticketPrice,
+      totalSeats: testEvent.totalSeats,
+      availableSeats: testEvent.availableSeats,
+    },
+  });
+}
+
 function createToken(userIdToEncode: number, role: 'USER' | 'ADMIN') {
   return jwt.sign({ userId: userIdToEncode, role }, env.JWT_SECRET, {
     expiresIn: '1h',
   });
 }
 
-beforeEach(async () => {
+beforeAll(async () => {
   await removeTestData();
   await createTestData();
 });
 
 afterEach(async () => {
-  await removeTestData();
+  if (eventId) {
+    await resetTestEvent();
+  }
 });
 
 afterAll(async () => {
+  await removeTestData();
   await prisma.$disconnect();
 });
 
@@ -135,11 +154,11 @@ describe('POST /api/events/:id/add-seats', () => {
         venue: testEvent.venue,
         category: testEvent.category,
         dateTime: testEvent.dateTime,
-        ticketPrice: testEvent.ticketPrice,
         totalSeats: testEvent.totalSeats + 50,
         availableSeats: testEvent.availableSeats + 50,
       }),
     );
+    expect(storedEvent?.ticketPrice.toString()).toBe(String(testEvent.ticketPrice));
   });
 
   it.each([
