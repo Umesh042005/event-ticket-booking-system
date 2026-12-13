@@ -35,7 +35,6 @@ describe('POST /api/auth/login', () => {
 
   afterAll(async () => {
     await removeTestUser();
-    await prisma.$disconnect();
   });
 
   it('returns HTTP 200 for a registered user with the correct credentials', async () => {

@@ -166,7 +166,6 @@ afterEach(async () => {
 
 afterAll(async () => {
   await removeTestData();
-  await prisma.$disconnect();
 });
 
 describe('GET /api/bookings/me', () => {

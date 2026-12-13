@@ -136,7 +136,6 @@ afterEach(async () => {
 
 afterAll(async () => {
   await removeTestData();
-  await prisma.$disconnect();
 });
 
 describe('POST /api/events/:id/book', () => {

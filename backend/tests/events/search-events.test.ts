@@ -111,9 +111,6 @@ afterEach(async () => {
   await removeTestData();
 });
 
-afterAll(async () => {
-  await prisma.$disconnect();
-});
 
 describe('GET /api/events/search', () => {
   it('returns HTTP 401 for an unauthenticated request', async () => {

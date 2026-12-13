@@ -29,10 +29,6 @@ describe('POST /api/auth/register', () => {
     await removeTestUsers();
   });
 
-  afterAll(async () => {
-    await prisma.$disconnect();
-  });
-
   it('creates a user with valid registration data', async () => {
     const response = await request(app)
       .post('/api/auth/register')

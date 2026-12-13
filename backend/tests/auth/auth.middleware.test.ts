@@ -61,7 +61,6 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await removeTestUsers();
-  await prisma.$disconnect();
 });
 
 describe('authentication middleware', () => {
